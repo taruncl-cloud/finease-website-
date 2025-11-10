@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinEase – Smart, Simple Finance</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons for aesthetic vectors -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Define a custom font for a clean look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light gray background */
+        }
+        .cta-button-primary {
+            @apply inline-flex items-center justify-center px-8 py-3 text-base font-semibold leading-6 text-white bg-indigo-600 border border-transparent rounded-xl shadow-lg transition duration-300 ease-in-out hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/50 transform hover:scale-[1.02];
+        }
+        .cta-button-secondary {
+            @apply inline-flex items-center justify-center px-8 py-3 text-base font-semibold leading-6 text-indigo-600 bg-white border border-indigo-300 rounded-xl shadow-md transition duration-300 ease-in-out hover:bg-indigo-50 focus:outline-none focus:ring-4 focus:ring-indigo-500/50;
+        }
+        .nav-link {
+            @apply text-sm font-medium text-gray-700 hover:text-indigo-600 transition duration-150 ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center justify-between h-16">
+                <!-- Logo/Brand Name -->
+                <a href="#" class="flex-shrink-0 text-2xl font-bold text-indigo-600">FinEase</a>
+                
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex space-x-8" id="desktop-nav">
+                    <a href="#hero" class="nav-link">Home</a>
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#benefits" class="nav-link">Benefits</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Primary CTA (Download/Sign Up) -->
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="hidden sm:inline-flex cta-button-primary px-4 py-2 text-sm">Download App</a>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition duration-150">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-100">
+                <a href="#hero" class="nav-link block px-3 py-2 rounded-md">Home</a>
+                <a href="#features" class="nav-link block px-3 py-2 rounded-md">Features</a>
+                <a href="#benefits" class="nav-link block px-3 py-2 rounded-md">Benefits</a>
+                <a href="#contact" class="nav-link block px-3 py-2 rounded-md">Contact</a>
+                <a href="#" class="cta-button-primary block w-full text-center mt-4">Download App</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Header / Hero Section -->
+        <section id="hero" class="pt-16 pb-24 bg-indigo-50 overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Left: Content -->
+                    <div class="text-center md:text-left">
+                        <h1 class="text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-4 leading-tight">
+                            Smart, Simple Finance for <span class="text-indigo-600">Small Businesses</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-8">
+                            Manage your income, expenses, and taxes effortlessly. Save time, reduce stress, and grow your business confidently.
+                        </p>
+                        <!-- CTAs -->
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 justify-center md:justify-start">
+                            <a href="#" class="cta-button-primary">
+                                Download App
+                            </a>
+                            <a href="#" class="cta-button-secondary">
+                                Request Demo
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: App Mockup Image -->
+                    <div class="relative flex justify-center md:justify-end">
+                        <img 
+                            src="https://placehold.co/400x400/312e81/ffffff?text=FinEase+App+Mockup" 
+                            alt="FinEase app interface screenshot" 
+                            class="w-full max-w-sm rounded-3xl shadow-2xl transition duration-500 ease-in-out transform hover:scale-[1.05]"
+                            style="max-width: 400px; transform: rotateZ(3deg);"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Features Section -->
+        <section id="features" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Powerful Features, Zero Complexity</h2>
+                    <p class="text-lg text-gray-600">Everything your small business needs to stay compliant and profitable.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="p-6 bg-white rounded-2xl shadow-xl border border-gray-100 transition duration-300 hover:shadow-2xl hover:border-indigo-100">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="line-chart" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Track Finances in One Place</h3>
+                        <p class="text-gray-600">Easily record income, expenses, and profits. Get a single, unified view of your financial health.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="p-6 bg-white rounded-2xl shadow-xl border border-gray-100 transition duration-300 hover:shadow-2xl hover:border-indigo-100">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="calculator" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Automated Tax Calculations</h3>
+                        <p class="text-gray-600">Get accurate tax computations instantly. Stay compliant without needing complex software.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="p-6 bg-white rounded-2xl shadow-xl border border-gray-100 transition duration-300 hover:shadow-2xl hover:border-indigo-100">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="pie-chart" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Instant Business Reports</h3>
+                        <p class="text-gray-600">Access insights and summaries anytime. Know exactly where your money is going with a tap.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="p-6 bg-white rounded-2xl shadow-xl border border-gray-100 transition duration-300 hover:shadow-2xl hover:border-indigo-100">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="cloud-off" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Offline Access</h3>
+                        <p class="text-gray-600">Work without internet connectivity. Data syncs automatically once you are back online.</p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="p-6 bg-white rounded-2xl shadow-xl border border-gray-100 transition duration-300 hover:shadow-2xl hover:border-indigo-100">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="languages" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Local Language Support</h3>
+                        <p class="text-gray-600">Simple, intuitive interface available in your preferred local language for ease of use.</p>
+                    </div>
+
+                    <!-- Feature 6 (Placeholder for balance in the grid) -->
+                    <div class="p-6 bg-white rounded-2xl shadow-xl border border-gray-100 transition duration-300 hover:shadow-2xl hover:border-indigo-100">
+                        <div class="text-indigo-600 mb-4"><i data-lucide="shield-check" class="w-8 h-8"></i></div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Bank-Grade Security</h3>
+                        <p class="text-gray-600">Your financial data is protected with the highest level of encryption and security protocols.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Benefits Section -->
+        <section id="benefits" class="py-20 bg-indigo-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-4">The FinEase Advantage</h2>
+                    <p class="text-lg text-gray-600">What you gain when you switch to smart financial management.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Benefit 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center text-center">
+                        <i data-lucide="lightbulb" class="w-10 h-10 text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Make Informed Decisions</h3>
+                        <p class="text-gray-600">Access instant, accurate reports to guide your business strategy, without needing an accountant.</p>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center text-center">
+                        <i data-lucide="clock" class="w-10 h-10 text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Save Valuable Time</h3>
+                        <p class="text-gray-600">Automate tedious tasks like data entry and tax calculations, giving you back hours every week.</p>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center text-center">
+                        <i data-lucide="trending-up" class="w-10 h-10 text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Focus on Growing Your Business</h3>
+                        <p class="text-gray-600">Shift your energy from managing spreadsheets and receipts to strategic expansion and revenue generation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Testimonials / Social Proof -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center p-8 bg-indigo-50 rounded-3xl shadow-2xl">
+                    <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Trusted by Business Owners</h2>
+                    <blockquote class="text-2xl italic font-medium text-gray-800 mb-6 leading-relaxed">
+                        "FinEase made tracking my shop’s finances so simple. I finally feel in control and ready to expand!"
+                    </blockquote>
+                    <div class="flex items-center justify-center">
+                        <!-- Simple avatar placeholder -->
+                        <div class="w-10 h-10 bg-indigo-200 rounded-full mr-3 flex items-center justify-center text-indigo-600 font-bold">R</div>
+                        <div class="text-lg font-semibold text-gray-900">Rajesh, Small Business Owner</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Call to Action (Final) -->
+        <section class="py-16 bg-indigo-600">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-8">
+                    Ready to take control of your finances?
+                </h2>
+                
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 justify-center">
+                    <!-- Primary CTA (Download App) -->
+                    <a href="#" class="cta-button-primary bg-white text-indigo-600 border-2 border-transparent hover:bg-gray-100">
+                        Download FinEase App
+                    </a>
+                    <!-- Secondary CTA (Request a Demo) -->
+                    <a href="#" class="cta-button-secondary bg-indigo-500 text-white border-indigo-400 hover:bg-indigo-400">
+                        Request a Demo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Contact / Footer -->
+    <footer id="contact" class="py-10 bg-gray-800 text-gray-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+                <!-- Contact Info -->
+                <div class="space-y-2 mb-6 md:mb-0">
+                    <p class="font-semibold text-white text-xl">FinEase</p>
+                    <p>Email: <a href="mailto:support@finease.com" class="hover:text-indigo-400 transition">support@finease.com</a></p>
+                    <p>Phone: +91-XXXXXXXXXX</p>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="flex items-center space-x-6">
+                    <span class="text-white font-medium">Follow us:</span>
+                    <!-- Instagram Icon -->
+                    <a href="#" aria-label="Instagram" class="hover:text-indigo-400 transition">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <!-- Facebook Icon -->
+                    <a href="#" aria-label="Facebook" class="hover:text-indigo-400 transition">
+                        <i data-lucide="facebook" class="w-6 h-6"></i>
+                    </a>
+                    <!-- LinkedIn Icon -->
+                    <a href="#" aria-label="LinkedIn" class="hover:text-indigo-400 transition">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-sm">
+                &copy; 2025 FinEase. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Smooth Scrolling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // Mobile Menu Toggle Logic
+            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const icon = mobileMenuToggle.querySelector('i');
+                if (mobileMenu.classList.contains('hidden')) {
+                    icon.setAttribute('data-lucide', 'menu');
+                } else {
+                    icon.setAttribute('data-lucide', 'x');
+                }
+                // Re-render icons after state change
+                lucide.createIcons();
+            });
+
+            // Smooth Scrolling Logic
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            mobileMenuToggle.querySelector('i').setAttribute('data-lucide', 'menu');
+                            lucide.createIcons();
+                        }
+                        
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
